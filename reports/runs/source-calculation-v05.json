@@ -6,7 +6,7 @@
   "provider_calls": 0,
   "source_sha256": {
     "src/evidence_rag/calculations.py": "f32ce85dde5fcf6273041b18698c83eb4db5c1016f0476eedadb152f07303ec6",
-    "src/evidence_rag/sdk.py": "8188bf180606dfaa8e4395a755971de05a5a37eca45136a05c30b3066f991a10"
+    "src/evidence_rag/sdk.py": "5f7bee547967e5d4a52f83ae2ac7a9e159400b03eadf256b9d2cbcdf9d1eca81"
   },
   "correct_expected_value": {
     "document": {

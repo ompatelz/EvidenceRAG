@@ -640,14 +640,10 @@ class EvidenceRAG:
         if len(units) > self.settings.max_evidence_units:
             raise ValueError("collection exceeds configured evidence-unit limit")
         indexed = [
-            u.model_copy(
-                update={
-                    "text": (u.section_title + "\n" + u.text)
-                    if contextual and u.section_title
-                    else u.text
-                }
-            )
-            for u in units
+            unit.model_copy(update={"text": unit.section_title + "\n" + unit.text})
+            if contextual and unit.section_title
+            else unit
+            for unit in units
         ]
         fingerprint = hashlib.sha256(
             "\n".join(u.model_dump_json() for u in indexed).encode()

@@ -55,6 +55,9 @@ when selecting an interface or preparing a draft payload.
   from a source quotation and a verified narrative answer.
 
 - Draft a concise answer split into material claims, each with source citations.
+- Keep governing conditions, exceptions, units, comparators, and negation in
+  the source wording. For a cross-page answer, cite each link as a separate
+  claim and keep the shared entity explicit. Withhold if a necessary link is missing.
   Make the answer exactly the claim texts joined by one space.
 - Submit the structured draft and at most five selected evidence IDs in pack
   order to explain_check (or check_draft when explanations are unnecessary).
