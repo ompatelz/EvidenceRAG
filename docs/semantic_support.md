@@ -8,11 +8,13 @@ weights are in the
 [model configuration](https://huggingface.co/cross-encoder/nli-deberta-v3-small/blob/98f45e15fc3e6c918f51a7e858cda1139cbc9e59/config.json)
 and [model card](https://huggingface.co/cross-encoder/nli-deberta-v3-small).
 
-The `cited-premise-first-v1` input uses each distinct cited passage in order.
-Multiple citations also get a joint premise separated by blank lines. A
-contradiction wins over an entailment. When both occur, the assessment records
-the conflict. Exact top-score ties become insufficient. The reported margin is
-the leading logit minus its nearest competitor. It is a model score.
+The `cited-premise-deduplicated-v2` input scores each distinct cited passage
+once, in citation order. The result maps the scores' support labels back to
+every original citation position. Multiple distinct passages also get a joint
+premise separated by blank lines, with its own support label and margin.
+A contradiction wins over an entailment. When both occur, the assessment
+records the conflict. Exact top-score ties become insufficient. The reported
+margin is the leading logit minus its nearest competitor. It is a model score.
 The verifier declines truncated context and oversize pairs rather than dropping
 lines. Missing weights or dependencies, timeouts, and malformed outputs are
 recorded using fixed statuses. No passage, claim, or exception message is logged.

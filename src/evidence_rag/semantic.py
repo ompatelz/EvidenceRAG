@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 MODEL_NAME = "cross-encoder/nli-deberta-v3-small"
 MODEL_REVISION = "98f45e15fc3e6c918f51a7e858cda1139cbc9e59"
-PREPROCESSING = "cited-premise-first-v1"
+PREPROCESSING = "cited-premise-deduplicated-v2"
 MAX_TOKENS = 512
 
 Support = Literal["supported", "contradicted", "insufficient"]
@@ -29,6 +29,8 @@ class SemanticResult(BaseModel):
     margin: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     conflicting: bool = False
     passage_support: tuple[Support, ...] = ()
+    joint_support: Support | None = None
+    joint_margin: float | None = Field(default=None, ge=0, allow_inf_nan=False)
 
 
 class NLIScorer(Protocol):
@@ -122,6 +124,8 @@ class SemanticVerifier:
         margin: float | None = None,
         conflicting: bool = False,
         passage_support: tuple[Support, ...] = (),
+        joint_support: Support | None = None,
+        joint_margin: float | None = None,
     ) -> SemanticResult:
         return SemanticResult(
             support=support,
@@ -131,14 +135,18 @@ class SemanticVerifier:
             margin=margin,
             conflicting=conflicting,
             passage_support=passage_support,
+            joint_support=joint_support,
+            joint_margin=joint_margin,
         )
 
     def _assess(self, claim: str, passages: tuple[str, ...], truncated: bool) -> SemanticResult:
         if truncated:
             return self._result("truncated")
-        premises = (*passages, "\n\n".join(passages)) if len(passages) > 1 else passages
+        distinct = tuple(dict.fromkeys(passages))
+        premises = (*distinct, "\n\n".join(distinct)) if len(distinct) > 1 else distinct
         margins: dict[Support, float] = {}
         passage_labels: list[Support] = []
+        premise_margins: list[float] = []
         try:
             for premise in premises:
                 values = self.scorer.logits(premise, claim)
@@ -152,6 +160,7 @@ class SemanticVerifier:
                 label = labels[order[0]] if margin > 0 else "insufficient"
                 margins[label] = max(margin, margins.get(label, 0))
                 passage_labels.append(label)
+                premise_margins.append(margin)
         except EvidenceTooLongError:
             return self._result("truncated")
         except VerifierUnavailableError:
@@ -165,7 +174,11 @@ class SemanticVerifier:
                     label,
                     margin=margins[label],
                     conflicting="contradicted" in margins and "supported" in margins,
-                    passage_support=tuple(passage_labels[: len(passages)]),
+                    passage_support=tuple(
+                        passage_labels[distinct.index(passage)] for passage in passages
+                    ),
+                    joint_support=passage_labels[-1] if len(distinct) > 1 else None,
+                    joint_margin=premise_margins[-1] if len(distinct) > 1 else None,
                 )
         return self._result("failed")
 

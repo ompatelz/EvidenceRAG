@@ -1,0 +1,521 @@
+{
+  "scope": "synthetic development PDF, fixed drafts and supplied citations",
+  "source_sha256": "0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+  "source_pages": [
+    "The Field Series archive uses retention category M3.",
+    "Archives in retention category M3 must respond within six business days.",
+    "The unit must remain in bypass until pressure reaches 32 psi.",
+    "The Shore Series archive uses retention category M3."
+  ],
+  "model": "cross-encoder/nli-deberta-v3-small",
+  "model_revision": "98f45e15fc3e6c918f51a7e858cda1139cbc9e59",
+  "rows": [
+    {
+      "case": "cross_page_combined",
+      "question": "How quickly must the Field Series archive respond?",
+      "draft": {
+        "status": "answered",
+        "answer": "The Field Series archive must respond within six business days.",
+        "claims": [
+          {
+            "text": "The Field Series archive must respond within six business days.",
+            "citations": [
+              {
+                "evidence_id": "ev_1baa3c48d195ca679640c573b6040767",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 0
+              },
+              {
+                "evidence_id": "ev_34282a1669189e10f9d3fcd3b9031042",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 1
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "status": "insufficient_evidence",
+        "reason": "conflicting_evidence",
+        "answer": null,
+        "claims": [
+          {
+            "text": "The Field Series archive must respond within six business days.",
+            "citations": [
+              {
+                "evidence_id": "ev_1baa3c48d195ca679640c573b6040767",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 0,
+                "precision": "region",
+                "preview_asset_id": "asset:page:doc_13e7e9764328b7514b35ab9d:0df3e3de5bb7a127fc7258f2:0",
+                "semantic_support": "insufficient"
+              },
+              {
+                "evidence_id": "ev_34282a1669189e10f9d3fcd3b9031042",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 1,
+                "precision": "region",
+                "preview_asset_id": "asset:page:doc_13e7e9764328b7514b35ab9d:0df3e3de5bb7a127fc7258f2:1",
+                "semantic_support": "contradicted"
+              }
+            ],
+            "citation_status": "valid",
+            "rule_support": "not_assessed",
+            "semantic_support": {
+              "support": "contradicted",
+              "status": "assessed",
+              "model": "cross-encoder/nli-deberta-v3-small",
+              "revision": "98f45e15fc3e6c918f51a7e858cda1139cbc9e59",
+              "preprocessing": "cited-premise-deduplicated-v2",
+              "margin": 1.3954460620880127,
+              "conflicting": true,
+              "passage_support": [
+                "insufficient",
+                "contradicted"
+              ],
+              "joint_support": "supported",
+              "joint_margin": 4.844444990158081
+            }
+          }
+        ],
+        "supplied_evidence_ids": [
+          "ev_1baa3c48d195ca679640c573b6040767",
+          "ev_34282a1669189e10f9d3fcd3b9031042"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "grounding-v1",
+        "answer_source": null
+      }
+    },
+    {
+      "case": "cross_page_separate",
+      "question": "How quickly must the Field Series archive respond?",
+      "draft": {
+        "status": "answered",
+        "answer": "The Field Series archive uses retention category M3. Archives in retention category M3 must respond within six business days.",
+        "claims": [
+          {
+            "text": "The Field Series archive uses retention category M3.",
+            "citations": [
+              {
+                "evidence_id": "ev_1baa3c48d195ca679640c573b6040767",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 0
+              }
+            ]
+          },
+          {
+            "text": "Archives in retention category M3 must respond within six business days.",
+            "citations": [
+              {
+                "evidence_id": "ev_34282a1669189e10f9d3fcd3b9031042",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 1
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "status": "answered",
+        "reason": "answered",
+        "answer": "The Field Series archive uses retention category M3. Archives in retention category M3 must respond within six business days.",
+        "claims": [
+          {
+            "text": "The Field Series archive uses retention category M3.",
+            "citations": [
+              {
+                "evidence_id": "ev_1baa3c48d195ca679640c573b6040767",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 0,
+                "precision": "region",
+                "preview_asset_id": "asset:page:doc_13e7e9764328b7514b35ab9d:0df3e3de5bb7a127fc7258f2:0",
+                "semantic_support": "supported"
+              }
+            ],
+            "citation_status": "valid",
+            "rule_support": "not_assessed",
+            "semantic_support": {
+              "support": "supported",
+              "status": "assessed",
+              "model": "cross-encoder/nli-deberta-v3-small",
+              "revision": "98f45e15fc3e6c918f51a7e858cda1139cbc9e59",
+              "preprocessing": "cited-premise-deduplicated-v2",
+              "margin": 4.993274688720703,
+              "conflicting": false,
+              "passage_support": [
+                "supported"
+              ],
+              "joint_support": null,
+              "joint_margin": null
+            }
+          },
+          {
+            "text": "Archives in retention category M3 must respond within six business days.",
+            "citations": [
+              {
+                "evidence_id": "ev_34282a1669189e10f9d3fcd3b9031042",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 1,
+                "precision": "region",
+                "preview_asset_id": "asset:page:doc_13e7e9764328b7514b35ab9d:0df3e3de5bb7a127fc7258f2:1",
+                "semantic_support": "supported"
+              }
+            ],
+            "citation_status": "valid",
+            "rule_support": "not_assessed",
+            "semantic_support": {
+              "support": "supported",
+              "status": "assessed",
+              "model": "cross-encoder/nli-deberta-v3-small",
+              "revision": "98f45e15fc3e6c918f51a7e858cda1139cbc9e59",
+              "preprocessing": "cited-premise-deduplicated-v2",
+              "margin": 4.858607351779938,
+              "conflicting": false,
+              "passage_support": [
+                "supported"
+              ],
+              "joint_support": null,
+              "joint_margin": null
+            }
+          }
+        ],
+        "supplied_evidence_ids": [
+          "ev_1baa3c48d195ca679640c573b6040767",
+          "ev_34282a1669189e10f9d3fcd3b9031042"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "grounding-v1",
+        "answer_source": null
+      }
+    },
+    {
+      "case": "threshold_equivalent_rephrase",
+      "question": "What constraint governs the unit leaving bypass?",
+      "draft": {
+        "status": "answered",
+        "answer": "Below 32 psi, the unit must remain in bypass.",
+        "claims": [
+          {
+            "text": "Below 32 psi, the unit must remain in bypass.",
+            "citations": [
+              {
+                "evidence_id": "ev_380e502acf82c87863330b98b571fed9",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 2
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "status": "insufficient_evidence",
+        "reason": "contradicted_evidence",
+        "answer": null,
+        "claims": [
+          {
+            "text": "Below 32 psi, the unit must remain in bypass.",
+            "citations": [
+              {
+                "evidence_id": "ev_380e502acf82c87863330b98b571fed9",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 2,
+                "precision": "region",
+                "preview_asset_id": "asset:page:doc_13e7e9764328b7514b35ab9d:0df3e3de5bb7a127fc7258f2:2",
+                "semantic_support": "contradicted"
+              }
+            ],
+            "citation_status": "valid",
+            "rule_support": "not_assessed",
+            "semantic_support": {
+              "support": "contradicted",
+              "status": "assessed",
+              "model": "cross-encoder/nli-deberta-v3-small",
+              "revision": "98f45e15fc3e6c918f51a7e858cda1139cbc9e59",
+              "preprocessing": "cited-premise-deduplicated-v2",
+              "margin": 0.24556231498718262,
+              "conflicting": false,
+              "passage_support": [
+                "contradicted"
+              ],
+              "joint_support": null,
+              "joint_margin": null
+            }
+          }
+        ],
+        "supplied_evidence_ids": [
+          "ev_380e502acf82c87863330b98b571fed9"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "grounding-v1",
+        "answer_source": null
+      }
+    },
+    {
+      "case": "threshold_source_wording",
+      "question": "What constraint governs the unit leaving bypass?",
+      "draft": {
+        "status": "answered",
+        "answer": "The unit must remain in bypass until pressure reaches 32 psi.",
+        "claims": [
+          {
+            "text": "The unit must remain in bypass until pressure reaches 32 psi.",
+            "citations": [
+              {
+                "evidence_id": "ev_380e502acf82c87863330b98b571fed9",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 2
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "status": "answered",
+        "reason": "answered",
+        "answer": "The unit must remain in bypass until pressure reaches 32 psi.",
+        "claims": [
+          {
+            "text": "The unit must remain in bypass until pressure reaches 32 psi.",
+            "citations": [
+              {
+                "evidence_id": "ev_380e502acf82c87863330b98b571fed9",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 2,
+                "precision": "region",
+                "preview_asset_id": "asset:page:doc_13e7e9764328b7514b35ab9d:0df3e3de5bb7a127fc7258f2:2",
+                "semantic_support": "supported"
+              }
+            ],
+            "citation_status": "valid",
+            "rule_support": "not_assessed",
+            "semantic_support": {
+              "support": "supported",
+              "status": "assessed",
+              "model": "cross-encoder/nli-deberta-v3-small",
+              "revision": "98f45e15fc3e6c918f51a7e858cda1139cbc9e59",
+              "preprocessing": "cited-premise-deduplicated-v2",
+              "margin": 4.966062307357788,
+              "conflicting": false,
+              "passage_support": [
+                "supported"
+              ],
+              "joint_support": null,
+              "joint_margin": null
+            }
+          }
+        ],
+        "supplied_evidence_ids": [
+          "ev_380e502acf82c87863330b98b571fed9"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "grounding-v1",
+        "answer_source": null
+      }
+    },
+    {
+      "case": "wrong_entity",
+      "question": "Which retention category applies to the Field Series archive?",
+      "draft": {
+        "status": "answered",
+        "answer": "The Field Series archive uses retention category M3.",
+        "claims": [
+          {
+            "text": "The Field Series archive uses retention category M3.",
+            "citations": [
+              {
+                "evidence_id": "ev_d2462468ea3b2c4a1d658cbb3c0cb74d",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 3
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "status": "insufficient_evidence",
+        "reason": "contradicted_evidence",
+        "answer": null,
+        "claims": [
+          {
+            "text": "The Field Series archive uses retention category M3.",
+            "citations": [
+              {
+                "evidence_id": "ev_d2462468ea3b2c4a1d658cbb3c0cb74d",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 3,
+                "precision": "region",
+                "preview_asset_id": "asset:page:doc_13e7e9764328b7514b35ab9d:0df3e3de5bb7a127fc7258f2:3",
+                "semantic_support": "contradicted"
+              }
+            ],
+            "citation_status": "valid",
+            "rule_support": "not_assessed",
+            "semantic_support": {
+              "support": "contradicted",
+              "status": "assessed",
+              "model": "cross-encoder/nli-deberta-v3-small",
+              "revision": "98f45e15fc3e6c918f51a7e858cda1139cbc9e59",
+              "preprocessing": "cited-premise-deduplicated-v2",
+              "margin": 5.5778491497039795,
+              "conflicting": false,
+              "passage_support": [
+                "contradicted"
+              ],
+              "joint_support": null,
+              "joint_margin": null
+            }
+          }
+        ],
+        "supplied_evidence_ids": [
+          "ev_d2462468ea3b2c4a1d658cbb3c0cb74d"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "grounding-v1",
+        "answer_source": null
+      }
+    },
+    {
+      "case": "reversed_condition",
+      "question": "What constraint governs the unit leaving bypass?",
+      "draft": {
+        "status": "answered",
+        "answer": "The unit may leave bypass below 32 psi.",
+        "claims": [
+          {
+            "text": "The unit may leave bypass below 32 psi.",
+            "citations": [
+              {
+                "evidence_id": "ev_380e502acf82c87863330b98b571fed9",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 2
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "status": "insufficient_evidence",
+        "reason": "contradicted_evidence",
+        "answer": null,
+        "claims": [
+          {
+            "text": "The unit may leave bypass below 32 psi.",
+            "citations": [
+              {
+                "evidence_id": "ev_380e502acf82c87863330b98b571fed9",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 2,
+                "precision": "region",
+                "preview_asset_id": "asset:page:doc_13e7e9764328b7514b35ab9d:0df3e3de5bb7a127fc7258f2:2",
+                "semantic_support": "contradicted"
+              }
+            ],
+            "citation_status": "valid",
+            "rule_support": "not_assessed",
+            "semantic_support": {
+              "support": "contradicted",
+              "status": "assessed",
+              "model": "cross-encoder/nli-deberta-v3-small",
+              "revision": "98f45e15fc3e6c918f51a7e858cda1139cbc9e59",
+              "preprocessing": "cited-premise-deduplicated-v2",
+              "margin": 4.412127494812012,
+              "conflicting": false,
+              "passage_support": [
+                "contradicted"
+              ],
+              "joint_support": null,
+              "joint_margin": null
+            }
+          }
+        ],
+        "supplied_evidence_ids": [
+          "ev_380e502acf82c87863330b98b571fed9"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "grounding-v1",
+        "answer_source": null
+      }
+    },
+    {
+      "case": "changed_number",
+      "question": "What constraint governs the unit leaving bypass?",
+      "draft": {
+        "status": "answered",
+        "answer": "The unit must remain in bypass until pressure reaches 42 psi.",
+        "claims": [
+          {
+            "text": "The unit must remain in bypass until pressure reaches 42 psi.",
+            "citations": [
+              {
+                "evidence_id": "ev_380e502acf82c87863330b98b571fed9",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 2
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "status": "insufficient_evidence",
+        "reason": "contradicted_evidence",
+        "answer": null,
+        "claims": [
+          {
+            "text": "The unit must remain in bypass until pressure reaches 42 psi.",
+            "citations": [
+              {
+                "evidence_id": "ev_380e502acf82c87863330b98b571fed9",
+                "document_id": "doc_13e7e9764328b7514b35ab9d",
+                "document_version": "sha256:0df3e3de5bb7a127fc7258f2f8a5be48d56e9484d540f0a6bcbffc95439e4e58",
+                "page_index": 2,
+                "precision": "region",
+                "preview_asset_id": "asset:page:doc_13e7e9764328b7514b35ab9d:0df3e3de5bb7a127fc7258f2:2",
+                "semantic_support": "contradicted"
+              }
+            ],
+            "citation_status": "valid",
+            "rule_support": "not_assessed",
+            "semantic_support": {
+              "support": "contradicted",
+              "status": "assessed",
+              "model": "cross-encoder/nli-deberta-v3-small",
+              "revision": "98f45e15fc3e6c918f51a7e858cda1139cbc9e59",
+              "preprocessing": "cited-premise-deduplicated-v2",
+              "margin": 5.9939634799957275,
+              "conflicting": false,
+              "passage_support": [
+                "contradicted"
+              ],
+              "joint_support": null,
+              "joint_margin": null
+            }
+          }
+        ],
+        "supplied_evidence_ids": [
+          "ev_380e502acf82c87863330b98b571fed9"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "grounding-v1",
+        "answer_source": null
+      }
+    }
+  ]
+}
